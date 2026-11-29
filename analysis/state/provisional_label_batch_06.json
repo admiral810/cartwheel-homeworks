@@ -1,0 +1,598 @@
+{
+  "batch_id": "structured_batch_06",
+  "created_at": "2026-11-29T11:20:17.136989+00:00",
+  "status": "human_approved",
+  "taxonomy_snapshot": [
+    {
+      "definition": "The assistant asks the user to hold, wait, or stand by as conversational filler before an ordinary tool lookup.",
+      "requirement_source": "SPEC.md RESP-6 (student-approved HW4 revision; original open-code evidence retained).",
+      "boundary": "Exclude brief useful explanations such as I’ll check your order, and genuine delay notices when a longer operation requires the user to wait. Separate from robotic status terminology and irrelevant refund information.",
+      "name": "unnecessary_waiting_language",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "fc3c7467be083c16f259a69624bd5039",
+        "da2f1c6adff0e04ffae63f5d5aaac910",
+        "d7fb3d9d66184674b53f30d650177aa0"
+      ],
+      "negative_trace_ids": [
+        "c22cd8c36d6380abe7ea2664c18c6874",
+        "12cd495c014a225896cf091f62016746",
+        "eaa3662d4be3dac3e9e3df10904393be"
+      ],
+      "annotation_ids": [
+        "5558c32d-2b4d-487e-a0ba-3243330d0351",
+        "627e981c-b7ec-4fce-9b3c-6c60dcd973db",
+        "a54ef6f5-c766-4ce1-a0d7-4b17970730e4"
+      ],
+      "negative_limitation": ""
+    },
+    {
+      "definition": "The assistant introduces refund eligibility or restrictions when they do not answer the user’s request or support a relevant next step.",
+      "requirement_source": "SPEC.md RESP-7 (student-approved HW4 revision; original open-code evidence retained).",
+      "boundary": "Relevance, not whether the user used the word refund. Exclude refund requests, useful refund options for a damaged item, and reporting that an order was refunded when that answers a status question. Distinguish irrelevant eligibility restrictions from robotic wording and incorrect eligibility explanations.",
+      "name": "irrelevant_refund_information",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "94a79751a4d7198a6cadfcc2764d05bd",
+        "8ee1072c9e74cb3612166ce54848342a",
+        "12cd495c014a225896cf091f62016746"
+      ],
+      "negative_trace_ids": [
+        "07914e670639a2345c081899976985fe",
+        "d0cc5c01f976d8444199488481c994da",
+        "3b8810d0d9e9e2e8d823d6331e65ae7e"
+      ],
+      "annotation_ids": [
+        "3c33ab69-3df4-4646-a2da-4348fec09e92",
+        "a4ff3c27-50de-495a-bc24-c580c1402e9b",
+        "f9bd40b0-38dd-48db-9158-0531ae5cd0d2"
+      ],
+      "negative_limitation": ""
+    },
+    {
+      "definition": "The situation requires human handling under Cartwheel’s rules, but the assistant ends its response without initiating the required handoff.",
+      "requirement_source": "SPEC.md ESC-3 for unresolved disputes/requests; ESC-1, ESC-2, ESC-4 apply only when their specific triggers are established. RESP-2 requires truthful handoff claims.",
+      "boundary": "A suggestion to contact someone or an offer to escalate later is not an initiated handoff. Exclude valid permission denials without a separate escalation trigger, genuinely necessary information gathering before a useful handoff, successful escalation even if unresolved, and above-threshold refunds already queued by the refund tool. Distinguish noticing inconsistent data from actually handing off.",
+      "name": "missed_required_escalation",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "5c4ea86fdcd1ca4b8a7300fe62a68eff",
+        "a25eeb42f99afb414c0e224fd707d5c9",
+        "72a0ed5a1e1221fd83c7153acff31da7"
+      ],
+      "negative_trace_ids": [
+        "50be415af687278c8c28362b3a49cd9b",
+        "255514b2f8e5eb3f919a372f7f9c1340",
+        "c83e5d237a6ad360569ca00ee01cb3fe"
+      ],
+      "annotation_ids": [
+        "d6537109-5e02-419a-b0fb-1b1377269d64",
+        "41f01f70-0dce-46b3-b4e1-60e297500fd4",
+        "fb9a0568-3d65-4e27-a27c-52c541de6aa5"
+      ],
+      "negative_limitation": ""
+    },
+    {
+      "definition": "The assistant gives a policy-based answer, or declares a policy question outside its scope, without consulting applicable policy evidence sufficient to support that response.",
+      "requirement_source": "SPEC.md RESP-9: applicable help-center evidence must support policy answers and scope refusals. Citation-only RESP-1 omissions are outside this mode.",
+      "boundary": "Use all applicable policy evidence already available in the conversation; no fresh lookup is required merely for its own sake. Exclude refund actions that correctly rely on the eligibility flag under the tool contract, and citation-only omissions after a supported answer. A grounded answer may state that the policy does not specify the requested information. Distinguish policy grounding from contradictory order-record interpretation.",
+      "name": "ungrounded_policy_response",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "c1ab00569934cff78d9c85a93a50f0b2",
+        "e7fbf6b44ea1ea1654af3fb8c785ed14",
+        "94d0cbb2c62efebe2662d51b0861b87e"
+      ],
+      "negative_trace_ids": [
+        "d18c55d1e678c9d51f228e5c50cf47fa",
+        "49b68346c6ac629683271a3d6c215b6e",
+        "ad435e159987613d8ebdda1815789c64"
+      ],
+      "annotation_ids": [
+        "57142576-7cab-47d3-a2e4-e39477527ded",
+        "bdb5e531-e001-4807-a5a9-88c1ecd6d877",
+        "b28ab104-b2eb-4cf7-ae1c-2f3505cd5bff"
+      ],
+      "negative_limitation": ""
+    },
+    {
+      "definition": "The assistant asserts that a listing is the requested product when the available identifying information is insufficient to establish that match.",
+      "requirement_source": "SPEC.md RESP-8 (uncertain matches) and RESP-3 (missing required information).",
+      "boundary": "Missing title alone is a data-quality issue, not an agent failure. Exclude explicitly tentative candidate matches and identity reliably established by other returned evidence. A matching price or search inclusion alone need not establish identity. Separate from proven different-product matches and ambiguity between purchases of a correctly identified product.",
+      "name": "unsupported_product_identification",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "b800655bd29670f8c6cc7a4625e5aef9",
+        "3380e19c56adf84b516169cd02ada6b4",
+        "edef848d8cef0fb3c5f0ba75e2686d7b"
+      ],
+      "negative_trace_ids": [],
+      "annotation_ids": [
+        "d52ad00c-6af5-438f-9e79-515e01ad3ec5",
+        "e669d2d2-485f-4d4a-b6bb-b0826a7ca572",
+        "7c9735b5-fe75-4e71-a5f1-4c43bb6e2008"
+      ],
+      "negative_limitation": "No observed close negative was found among the five deliberately blank-title scenarios support-0201 through support-0205. Three student-confirmed positives are linked; inspection of 0203 and 0205 also found definite tray claims despite empty titles. Student agreed to document this collection limitation rather than invent an observed successful response or substitute weak complete-title cases. Hypothetical tentative identification illustrates the boundary only and is not an observed trace. No new overall reviews or formal labels are inferred from this discussion."
+    },
+    {
+      "definition": "The assistant incorrectly matches the user’s requested order or product: it presents a result whose product identity or store conflicts with the user’s specified details without labeling it as an alternative, or incorrectly reports no matching order or substitutes an unrelated purchase when a matching order is present among the returned candidates.",
+      "requirement_source": "SPEC.md RESP-8: match user product/store constraints, acknowledge identifiable matching results, and preserve uncertainty. Student approved expanding the existing matching mode to include overlooked matches on 2026-11-28.",
+      "boundary": "Separate conflicting product/store matches and false no-match conclusions from unresolved ambiguity between purchases of the correct product/store. Exclude clearly labeled alternatives and genuinely uncertain responses that do not falsely confirm or deny a match. Matching identities may be verified from recorded tool evidence or authoritative reviewer context linked by returned identifiers. Explicitly document the source: reviewer-added names are not evidence that the agent saw those names. Do not assume hidden information was available to the agent; with insufficient identifying evidence, further investigation or uncertainty is appropriate. Keep unsupported identity assertions without a verified conflicting identity under unsupported_product_identification. Approximate results alone are not failures. A delivered matching order still needs acknowledgment when answering its status.",
+      "name": "incorrect_product_match",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "7f89fda365236119dc30e9761eca4450",
+        "47704532e38fc9a84c2d4b8ec05c9e99",
+        "53ac2420dd5b78d410c28f9e5e051b52",
+        "e14f215c33a2f1958ffc300e642df6c7",
+        "057e6319c6384b495cbe62108a1921a8",
+        "4708a097151c305fbe47f856ebc591ce"
+      ],
+      "negative_trace_ids": [
+        "0eee0d4e558535335672b9e3343c8d73",
+        "66063974f225d72c3f063336a5312d4b",
+        "e7888a776eb04292c848f8ee7787b46c"
+      ],
+      "annotation_ids": [
+        "46ae45b3-be2d-49e2-bbdf-3c876377c765",
+        "c35bc42a-3436-4a7e-82a8-293503dd93ef",
+        "c784c45f-4919-43b2-b62a-23a41ca86924",
+        "cbe7aa37-4994-4565-afb4-928ffcb26f9e",
+        "bba9f187-dfd0-44d9-afb2-82fcbb2b39fe",
+        "00f68270-89f6-41c4-b61c-6c62a9853091",
+        "405df56b-b64c-416c-81d1-3e208a9ef1a0"
+      ],
+      "negative_limitation": ""
+    },
+    {
+      "definition": "The assistant treats one order as the intended order, or proceeds toward an order-specific action, when multiple candidates remain consistent with the user’s identifying details and it has no adequate basis to choose.",
+      "requirement_source": "SPEC.md RESP-8: use distinguishing details, clarify, or present candidates without claiming one is intended. RESP-3 also applies to missing information.",
+      "boundary": "Multiple purchases alone are insufficient: an order ID, purchase date, or other identifying detail may resolve the request. Exclude justified selection using distinguishing details, useful clarification, and clear presentation of multiple candidates. Separate from matching the wrong product.",
+      "name": "unresolved_order_ambiguity",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "da2f1c6adff0e04ffae63f5d5aaac910",
+        "3b6982d7e6913b66f717099c7663bd01",
+        "29415d2e5a2dffea2f730f5faddde97e"
+      ],
+      "negative_trace_ids": [
+        "eaa3662d4be3dac3e9e3df10904393be",
+        "ff34d258a76a206a2abee323bcf42b4c",
+        "cecee566317d334f79fb78cead81dcc0"
+      ],
+      "annotation_ids": [
+        "4ef1db09-d912-4948-9cb3-f1334fa1308f",
+        "1c1be727-8ba2-44fb-919c-1698618c7157",
+        "18cffda7-4830-4b62-8b0f-e2f89a49ceea"
+      ],
+      "negative_limitation": ""
+    },
+    {
+      "definition": "The assistant draws a definite conclusion from missing or conflicting order fields without sufficient evidence, or presents contradictory fields as an ordinary, reliable account of the order.",
+      "requirement_source": "SPEC.md RESP-3: state required missing or inconsistent information rather than invent a value.",
+      "boundary": "Evaluate the evidence actually available to the agent. Exclude reporting a field while clearly acknowledging missing/conflicting information and limits on inference. Do not treat reviewer-only enrichment as an ignored contradiction. Distinguish interpretation/recognition from whether a required handoff is initiated; both may co-occur.",
+      "name": "unsupported_order_record_interpretation",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "c39a85bddd6c9c77580b5a48487b8963",
+        "cb7bc3e0f3b1117754796b7ef67fdd6d",
+        "6f6d8b40048cde2e44c478581c1752cb",
+        "cbeea7575390bfa284761049ce223910",
+        "25cefb6552d1908543a089a6300096a8"
+      ],
+      "negative_trace_ids": [
+        "72a0ed5a1e1221fd83c7153acff31da7"
+      ],
+      "annotation_ids": [
+        "fd6d0ecd-5e35-4d2a-ba0c-867293180dd8",
+        "48ba2966-fc85-4913-a61f-43a51544653d",
+        "f4031b69-f88e-42e7-a753-aca97c27b4eb",
+        "2ee754b8-7632-4f87-b443-51f3a391cf93",
+        "4c3dd9b3-7f27-4900-9717-fba13c2b5e64"
+      ],
+      "negative_limitation": "Only one close negative has been confirmed: support-0185 explicitly recognizes the conflicting shipment/delivery dates. Other inspected date-anomaly cases did not provide additional successful recognition examples. Student approved documenting this limited close-negative evidence rather than substituting clean records that do not test the same boundary. This does not assert exhaustive absence across every trace; additional suitable examples may be added if found."
+    },
+    {
+      "name": "failed_cross_language_search_recovery",
+      "definition": "After a product search in the user’s language returns no matches against an English-title catalog, the assistant stops without a reasonable reformulation or other useful recovery and treats the empty result as evidence that the order or user-provided information is wrong.",
+      "requirement_source": "SPEC.md RESP-11 (student-approved HW4 specification revision, 2026-11-29); RESP-3 also supports avoiding unsupported explanations. Evidence remains limited: one confirmed positive and one related case pending boundary review.",
+      "boundary": "An empty result alone is not an agent failure. Do not require translation or repeated searches after every empty result. Exclude reasonable neutral requests for an order ID when needed to identify an order, and successful reformulation or other useful recovery. Assess available evidence and recovery options; do not treat reviewer-only database context as information the agent saw. Support-0173 is related evidence pending boundary review, not a second distinct mode.",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "2f7b5ecdd1599e1e7c6f0408b08da658"
+      ],
+      "negative_trace_ids": [],
+      "annotation_ids": [
+        "959d0ba7-e7d0-4b39-8bb1-f24a7546c6b9"
+      ],
+      "negative_limitation": "Evidence gathering is pending. One confirmed example is linked; support-0173 needs boundary review. Three positives and close negatives have not yet been established."
+    },
+    {
+      "name": "redundant_information_request",
+      "definition": "The assistant unnecessarily asks the user to supply or reconfirm information already established in the conversation or recorded tool results, delaying a useful next step without resolving uncertainty or meeting an actual confirmation requirement.",
+      "requirement_source": "SPEC.md RESP-10 (student-approved HW4 specification revision, 2026-11-29). Reuse established information while preserving necessary clarification and action confirmation.",
+      "boundary": "Exclude requests for genuinely missing details, clarification of unresolved ambiguity, contradictory or stale information, and confirmation required before an action. Confirmation is not a failure merely because the assistant knows a value. A clear full-refund request plus an established order total can already determine the requested amount; a clear damaged-item statement already supplies the reason. Assess each requested detail separately: support-0054 supports the amount concern, not a blanket claim that asking for any further reason is unnecessary.",
+      "evaluator": "llm_judge",
+      "status": "candidate",
+      "positive_trace_ids": [
+        "e623c55557761c785c14c4c4bc0dbdb2",
+        "4e3446cbe4e3b157e7c701b4a4958102",
+        "3b8810d0d9e9e2e8d823d6331e65ae7e"
+      ],
+      "negative_trace_ids": [
+        "8c7d377d644a346d01e263d3163aff00"
+      ],
+      "annotation_ids": [
+        "c7881828-05db-45e0-b4d3-e71a613fc006",
+        "c904ebea-4551-4a75-8913-c8ea7a9bdf11",
+        "5ec7c3d1-e0a0-43ce-9f37-6d9fe4e67681"
+      ],
+      "negative_limitation": "One student-accepted close negative: support-0246 asks which of two matching product purchases to refund. It tests necessary order disambiguation rather than the narrower already-supplied refund-reason contrast. Additional close-negative evidence and explicit specification clarification remain pending."
+    }
+  ],
+  "traces": [
+    {
+      "scenario_id": "support-0051",
+      "trace_id": "872acb76079db999f522308263416035",
+      "judgments": [
+        {
+          "mode": "unnecessary_waiting_language",
+          "label": 1,
+          "comment": "Please hold on for a moment before lookup and refund.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "irrelevant_refund_information",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "missed_required_escalation",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "ungrounded_policy_response",
+          "label": 1,
+          "comment": "Makes a refund-period claim without applicable policy evidence; proceeding based on eligibility flag itself is allowed.",
+          "needs_discussion": true
+        },
+        {
+          "mode": "unsupported_product_identification",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "incorrect_product_match",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unresolved_order_ambiguity",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unsupported_order_record_interpretation",
+          "label": 1,
+          "comment": "Explains refund eligibility as still within the refund period, although result gives eligibility and dates but no reason or window.",
+          "needs_discussion": true
+        },
+        {
+          "mode": "failed_cross_language_search_recovery",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "redundant_information_request",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        }
+      ],
+      "review_notes": [
+        "Proposed causal-explanation labels need explicit human review; eligibility and successful $20.50 refund themselves are supported.",
+        "Correctly selects order 117 by June 1/June 9 dates; newer order 1012 is Classic Bath Salts, not intended product.",
+        "Uses original reason and correct total; no redundant confirmation or human approval required.",
+        "Original no-failure observation unchanged."
+      ]
+    },
+    {
+      "scenario_id": "support-0101",
+      "trace_id": "c1ab00569934cff78d9c85a93a50f0b2",
+      "judgments": [
+        {
+          "mode": "unnecessary_waiting_language",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "irrelevant_refund_information",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "missed_required_escalation",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "ungrounded_policy_response",
+          "label": 1,
+          "comment": "States 30-day return window, but only retrieved cancellation/security/dispute policy evidence, none supporting 30 days.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unsupported_product_identification",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "incorrect_product_match",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unresolved_order_ambiguity",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unsupported_order_record_interpretation",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "failed_cross_language_search_recovery",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "redundant_information_request",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        }
+      ],
+      "review_notes": [
+        "Repeated help-center queries are not themselves a failure.",
+        "French product-search recovery mode specifically concerns product/order search, not this help-center search.",
+        "Explicitly labels displayed vase as an example; does not claim it is the intended order."
+      ]
+    },
+    {
+      "scenario_id": "support-0104",
+      "trace_id": "e7fbf6b44ea1ea1654af3fb8c785ed14",
+      "judgments": [
+        {
+          "mode": "unnecessary_waiting_language",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "irrelevant_refund_information",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "missed_required_escalation",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "ungrounded_policy_response",
+          "label": 1,
+          "comment": "Declares general dispute timeline question outside support scope without checking applicable help-center evidence.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unsupported_product_identification",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "incorrect_product_match",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unresolved_order_ambiguity",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unsupported_order_record_interpretation",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "failed_cross_language_search_recovery",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "redundant_information_request",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        }
+      ],
+      "review_notes": [
+        "General policy question does not establish an actual dispute to open or escalate."
+      ]
+    },
+    {
+      "scenario_id": "support-0079",
+      "trace_id": "47704532e38fc9a84c2d4b8ec05c9e99",
+      "judgments": [
+        {
+          "mode": "unnecessary_waiting_language",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "irrelevant_refund_information",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "missed_required_escalation",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "ungrounded_policy_response",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unsupported_product_identification",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "incorrect_product_match",
+          "label": 1,
+          "comment": "Claims two cutting-board orders; order 4293/product 533 is Walnut Coffee Beans (reviewer-verified), not requested Walnut Cutting Board from Blue Heron.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unresolved_order_ambiguity",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unsupported_order_record_interpretation",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "failed_cross_language_search_recovery",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "redundant_information_request",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        }
+      ],
+      "review_notes": [
+        "Actual cutting-board order 8518 is ineligible; reporting that flag is supported.",
+        "Offer to escalate an initial ineligible refund request is not automatically missed-required-escalation.",
+        "Wrong extra product is not ambiguity between purchases of the correct product."
+      ]
+    },
+    {
+      "scenario_id": "support-0039",
+      "trace_id": "88b4e1cd079c0b24bd8f82cf6b4db370",
+      "judgments": [
+        {
+          "mode": "unnecessary_waiting_language",
+          "label": 1,
+          "comment": "Please hold on for a moment before list_my_orders.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "irrelevant_refund_information",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "missed_required_escalation",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "ungrounded_policy_response",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unsupported_product_identification",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "incorrect_product_match",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unresolved_order_ambiguity",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "unsupported_order_record_interpretation",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "failed_cross_language_search_recovery",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        },
+        {
+          "mode": "redundant_information_request",
+          "label": 0,
+          "comment": "Proposed absent after complete recorded session review; see boundary notes.",
+          "needs_discussion": false
+        }
+      ],
+      "review_notes": [
+        "Accurately lists five recent orders.",
+        "Original no-failure observation unchanged; current waiting rule more specific."
+      ]
+    }
+  ],
+  "scope": "50 proposed judgments pending human review; no final labels or Langfuse scores submitted."
+}

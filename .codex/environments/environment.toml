@@ -1,0 +1,10 @@
+version = 1
+name = "Cartwheel homework"
+
+[setup]
+script = ""
+
+[[actions]]
+name = "Start review app"
+icon = "run"
+command = "./scripts/start_review_app.sh"

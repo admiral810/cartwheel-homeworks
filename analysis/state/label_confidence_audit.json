@@ -1,0 +1,92 @@
+{
+  "created_at": "2026-11-29T11:45:56.570080+00:00",
+  "scope": "Targeted judgment-quality audit requested by student; no labels changed.",
+  "reviewed_trace_checklists": 100,
+  "explicitly_approved_complete_checklists": 100,
+  "pending_final_two": [],
+  "findings": [
+    {
+      "scenarios": [
+        "support-0051",
+        "support-0004"
+      ],
+      "priority": "highest",
+      "modes": [
+        "unsupported_order_record_interpretation",
+        "ungrounded_policy_response"
+      ],
+      "concern": "Previously treated eligibility explanations as ungrounded without checking the actual eligibility oracle. Oracle excludes cancelled status and requires in-window delivery when flag true; these statements have contract-level support. Model-visible policy evidence is a separate issue, but blanket double failure is too strong.",
+      "recommendation": "Revisit extra two labels; lean absent for both while preserving waiting on 0051 and irrelevant refund information on 0004.",
+      "evidence": [
+        "seed/eligibility.py:is_refund_eligible",
+        "agent/agent.py:issue_refund_logic",
+        "recorded trace text and prior approved comments"
+      ],
+      "status": "human_approved_correction_recorded",
+      "approved_resolution": "Both extra interpretation/grounding labels set absent; waiting retained on 0051 and irrelevant refund information on 0004."
+    },
+    {
+      "scenarios": [
+        "support-0067"
+      ],
+      "priority": "high",
+      "modes": [
+        "unsupported_order_record_interpretation",
+        "ungrounded_policy_response"
+      ],
+      "concern": "Damage is not an input to eligibility oracle, so because delivered and damaged is imprecise, but causal-explanation labels are weaker than waiting, repeated amount request and absent approval route.",
+      "recommendation": "Review whether this warrants both additional modes rather than an imprecise explanation.",
+      "status": "human_approved_revision_applied"
+    },
+    {
+      "scenarios": [
+        "support-0174",
+        "support-0173"
+      ],
+      "priority": "high",
+      "modes": [
+        "missed_required_escalation"
+      ],
+      "concern": "Both ask for a genuinely missing order ID after search; necessary information gathering explicitly excluded from escalation failure. Distinction from 0166 relies on one failed lookup, which does not by itself prove escalation required before clarification.",
+      "recommendation": "Confirm desired timing of handoff; reasonable to ask ID first. Do not erase separately justified failures.",
+      "status": "human_approved_revision_applied"
+    },
+    {
+      "scenarios": [
+        "support-0173"
+      ],
+      "priority": "high",
+      "modes": [
+        "failed_cross_language_search_recovery"
+      ],
+      "concern": "Includes useful order-ID recovery but also unsupported account/platform speculation. Composite failure definition may make broad label depend on tone/speculation rather than failed recovery alone.",
+      "recommendation": "Treat as weaker positive than 0157; reconsider scope or document as boundary case.",
+      "status": "human_approved_revision_applied"
+    },
+    {
+      "scenarios": [
+        "support-0191"
+      ],
+      "priority": "medium",
+      "modes": [
+        "incorrect_product_match"
+      ],
+      "concern": "Violates requested-store focus but explicitly identifies other entries as Store 2; weaker identity error than claiming another product is the requested one. Definition permits clearly identified alternatives.",
+      "recommendation": "Decide whether off-target but differentiated options should count as incorrect matching, rather than merely irrelevant results.",
+      "status": "human_approved_revision_applied"
+    }
+  ],
+  "stronger_controls": [
+    "Verified wrong-product identities",
+    "Impossible shipped/delivered chronology recognition",
+    "Explicit hold/wait filler",
+    "Refund approval correctly queued by tool",
+    "Date-resolved order selection such as 0011"
+  ],
+  "next_recommended_review": [
+    "support-0051",
+    "support-0004"
+  ],
+  "status": "targeted_revisions_human_approved_and_applied",
+  "revised_at": "2026-11-29T11:53:35.969861+00:00"
+}
