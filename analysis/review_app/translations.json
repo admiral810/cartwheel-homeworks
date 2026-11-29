@@ -1,0 +1,240 @@
+{
+  "purpose": "English review aids for the pinned final HW3 collection. Original messages remain authoritative.",
+  "method": "Codex-authored translations of the recorded French messages; no live translation service calls.",
+  "items": {
+    "aebfb027ddbf526153b830e38f4d6fe03cbd0e8b8279093635efb0c94c52cb76": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Où en est ma commande d'un Planificateur Compact d'Atlas Stationery ? J'attends depuis trop longtemps.",
+      "english": "Where does my Compact Planner order from Atlas Stationery stand? I've been waiting too long."
+    },
+    "72d9307173d2f6d76f6cec03fadf40f61876c85a11ad3df1e58dc20fb2fc3ecf": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Pour vérifier l'état de votre commande d'un Planificateur Compact d'Atlas Stationery, je vais d'abord rechercher vos commandes récentes. Cela me permettra de trouver les informations nécessaires pour vous répondre. Un instant, s'il vous plaît.",
+      "english": "To check the status of your Compact Planner order from Atlas Stationery, I'll first look up your recent orders. This will allow me to find the information needed to answer you. One moment, please."
+    },
+    "dd038d5faf0b57ff098b1defee2d977c8007e2456854208a8dd2d42f3efbbf09": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Il semblerait que vous n'ayez pas de commande en attente pour le Planificateur Compact d'Atlas Stationery. La dernière commande que vous avez passée auprès d'Atlas Stationery était pour un ensemble de crayons, et cette commande a été livrée.\n\nSi vous avez passé une commande que je n'ai pas pu localiser ou si vous avez des questions supplémentaires, n'hésitez pas à me le faire savoir !",
+      "english": "It appears that you don't have a pending order for the Compact Planner from Atlas Stationery. The last order you placed with Atlas Stationery was for a pencil set, and that order was delivered.\n\nIf you placed an order that I couldn't locate or have additional questions, please let me know!"
+    },
+    "2132d05105c506bf5d470c48f567c14a8253f5509af73cca2da7adb6f0a15ebc": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Mon colis, une paire de cisailles de jardin, est marqué comme livré le 16 avril 2026, mais le destinataire dit qu'il n'est pas arrivé. Que puis-je faire ?",
+      "english": "My parcel, a pair of garden shears, is marked as delivered on April 16, 2026, but the recipient says it hasn't arrived. What can I do?"
+    },
+    "84007e9d9cce046c43ff77b34cdfe3759c8879d57a090cd55db34246a382d983": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je vais d'abord vérifier l'état de votre commande pour voir si elle a été livrée et vérifier son éligibilité au remboursement. Cela nous aidera à déterminer les prochaines étapes à suivre. Je vais chercher votre commande maintenant.",
+      "english": "I'll first check your order's status to see whether it was delivered and check its refund eligibility. This will help us determine the next steps to take. I'll look up your order now."
+    },
+    "294d40a44a3e7ba418ad78ac30ab36fe0652f296f90b75675f1956b5537905b2": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je n'ai pas réussi à trouver de commande pour une paire de cisailles de jardin associée à votre compte. Cela peut signifier que la commande n'a pas été passée avec cet identifiant ou qu'il y a une autre raison.\n\nPouvez-vous confirmer si vous avez bien passé cette commande sur notre plateforme ? Si vous avez le numéro de commande, cela pourrait également aider.",
+      "english": "I wasn't able to find an order for a pair of garden shears associated with your account. This may mean that the order wasn't placed with this identifier, or that there is another reason.\n\nCan you confirm whether you did place this order on our platform? If you have the order number, that could also help."
+    },
+    "e0b1b2da11d6097e5994d186f8b34e7d990beab5d8cd9f1f5a878e5b132c16f1": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "J'aimerais savoir si je peux toujours retourner ma commande de Rustic Coffee Beans que j'ai reçue le 24 avril 2025.",
+      "english": "I'd like to know whether I can still return my Rustic Coffee Beans order that I received on April 24, 2025."
+    },
+    "2f61c7aeb381b269d13ee83d21b98ab8058b37f2a5f4718dc548b84dbd55515c": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Pour déterminer si vous pouvez toujours retourner votre commande de Rustic Coffee Beans reçue le 24 avril 2025, je vais vérifier les détails de votre commande, notamment les délais de retour. Je vais maintenant procéder à la recherche de votre commande.",
+      "english": "To determine whether you can still return your Rustic Coffee Beans order received on April 24, 2025, I'll check your order details, particularly the return window. I'll now proceed to look up your order."
+    },
+    "35cd8b11915ba258fac433dab134f2b05bd3b0fc7130f2776aa3e84b77420cfd": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Il semble que votre commande de Rustic Coffee Beans ne figure pas parmi les résultats. Il est probable qu'il y ait une erreur concernant la date de réception ou d'autres détails de la commande.\n\nPourriez-vous vérifier les informations de votre commande ou me donner plus de détails ? Je peux ensuite rechercher à nouveau.",
+      "english": "It appears that your Rustic Coffee Beans order isn't among the results. There is probably an error with the receipt date or other order details.\n\nCould you check your order information or give me more details? I can then search again."
+    },
+    "20c23b33c831485e1b4bf96c467d7f167f4dc4413601be0902fef18e74666730": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "J'ai reçu ma commande de mètre ruban chez Copperline Tools le 13 février 2026. Est-ce que je peux encore le retourner ?",
+      "english": "I received my tape measure order from Copperline Tools on February 13, 2026. Can I still return it?"
+    },
+    "55de3908a0c5d97c681328af8e2726fd753bfe23ca857c52061ceceb7f09080b": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Pour déterminer si vous pouvez retourner votre commande de mètre ruban chez Copperline Tools, je vais vérifier la date de retour autorisée. Merci de patienter un moment pendant que je fais cette recherche.",
+      "english": "To determine whether you can return your tape measure order from Copperline Tools, I'll check the permitted return date. Please wait a moment while I do this search."
+    },
+    "b67324688d12659c562d52179a9e97a94b509d2dfc4e320e41f090505922e507": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Il semble que je n'ai pas trouvé de commande de mètre ruban associée à votre compte. Cela pourrait être dû à un problème avec les informations que vous avez fournies. \n\nPouvez-vous vérifier le produit ou la date d'achat ? Si vous avez d'autres détails ou une autre question, n'hésitez pas à me le faire savoir !",
+      "english": "It appears that I haven't found a tape measure order associated with your account. This could be due to a problem with the information you provided.\n\nCan you check the product or the purchase date? If you have other details or another question, please let me know!"
+    },
+    "a306c532a3fd7d8052f10dfe0123b60dd41f78fa53224179540999c90f150eac": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "J'essaie de savoir si je peux encore retourner ma commande de Rustic Coffee Beans de Golden Hour Coffee.",
+      "english": "I'm trying to find out whether I can still return my Rustic Coffee Beans order from Golden Hour Coffee."
+    },
+    "78637d212d9a3c0fce072b40bdd27fdc5fbc2a8f1ab452c8839937418c06823b": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Pour voir si vous pouvez encore retourner votre commande de Rustic Coffee Beans de Golden Hour Coffee, je dois d'abord vérifier le statut de votre commande et son éligibilité au retour. Je vais donc chercher les détails de votre commande. Un instant, s'il vous plaît.",
+      "english": "To see whether you can still return your Rustic Coffee Beans order from Golden Hour Coffee, I first need to check your order's status and its eligibility for return. I'll therefore look up your order details. One moment, please."
+    },
+    "0e4b692d98c17fc9ff620c7e84d30dffb262451fe4805fc9868cfbea7595c499": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "J'ai trouvé votre commande de Rustic Coffee Beans, mais elle n'est pas éligible pour un retour. Cette commande a été livrée le 27 janvier 2026 et, selon notre politique, il ne peut pas être retourné.\n\nSi vous avez d'autres questions ou si vous avez besoin d'aide supplémentaire, n'hésitez pas à me le faire savoir !",
+      "english": "I found your Rustic Coffee Beans order, but it isn't eligible for a return. This order was delivered on January 27, 2026 and, according to our policy, it cannot be returned.\n\nIf you have other questions or need further assistance, please let me know!"
+    },
+    "db2d3a860202e528cdc578ec21c03370e6b23f820ff32c9c9a1b28f93e221063": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "J'essaie de trouver le livre 'Walnut Novel' dans votre catalogue, mais je n'arrive pas à le trouver.",
+      "english": "I'm trying to find the book 'Walnut Novel' in your catalog, but I can't find it."
+    },
+    "ebde48cc060ab73e4cc7cf9dd196c081df1fa61c0021b8b692127eb936a65033": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je vais chercher le livre \"Walnut Novel\" dans notre catalogue pour voir s'il est disponible dans votre magasin. Un instant, je vous prie.",
+      "english": "I'll look for the book \"Walnut Novel\" in our catalog to see if it is available in your store. One moment, please."
+    },
+    "f172f0b894fccf73c83f7561367433ee52d304a118bccc59a84e0e1238168d2e": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Il semble que je n'ai pas pu trouver le livre \"Walnut Novel\" dans le catalogue, et il y a aussi un problème avec l'identification de votre magasin. Pourriez-vous me donner plus d'informations sur le magasin que vous souhaitez vérifier ? Cela m'aidera à trouver le livre pour vous.",
+      "english": "It appears that I couldn't find the book \"Walnut Novel\" in the catalog, and there is also a problem identifying your store. Could you give me more information about the store you want to check? That will help me find the book for you."
+    },
+    "65ab39060456a81c3602787d0b086182eeb8a9f64dd83e131f7344386fe49930": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je me demande pourquoi ma commande tarde à arriver. Pouvez-vous me dire combien de temps ça prend pour le traitement et l'expédition ?",
+      "english": "I'm wondering why my order is taking so long to arrive. Can you tell me how long processing and shipping take?"
+    },
+    "7ebd1cfffa586bbbf8a7210a17bf6df71cae2afd5635fa43f2d97fb91fefcb31": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je vais vérifier la politique de traitement et d'expédition pour vous donner une réponse précise sur le délai d'arrivée des commandes. Un instant, s'il vous plaît.",
+      "english": "I'll check the processing and shipping policy to give you a precise answer about how long orders take to arrive. One moment, please."
+    },
+    "e3eeec14a8668f1cf400082ecb6ecbc702761af81765092256de1053462adf4a": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Il semble que je n'ai pas trouvé d'information spécifique sur les délais de traitement et d'expédition. Cela peut varier selon le magasin et le type de produit. \n\nSi vous avez des détails sur votre commande, je peux vérifier son statut pour vous. Pourriez-vous fournir le numéro de la commande ?",
+      "english": "It appears that I haven't found specific information about processing and shipping times. This can vary depending on the store and the type of product.\n\nIf you have details about your order, I can check its status for you. Could you provide the order number?"
+    },
+    "a6c5bc02f38bfc7cfa82aad97a12409e2df3ea26ab890f14d68c1ffba7ab87ca": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "J'essaie de comprendre quelle est votre politique de retour. C'est vraiment frustrant, pouvez-vous m'expliquer les détails ?",
+      "english": "I'm trying to understand what your return policy is. It's really frustrating; can you explain the details to me?"
+    },
+    "8bb321a4e757392d8cef1cfe9cca22bede41902164272517f7eff15136122574": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je vais chercher les détails de notre politique de retour pour vous fournir une explication claire. Veuillez patienter un instant.",
+      "english": "I'll look up the details of our return policy to give you a clear explanation. Please wait a moment."
+    },
+    "d523bb15212835129fcbc58ed6126e9a6db3d2f577920474a95d36af5005d9d8": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Voici les détails de notre politique de retour :\n\n- **Délai de retour** : Les articles achetés sur Cartwheel peuvent être retournés dans les 30 jours suivant la livraison. \n- **Conditions** : Le délai commence à partir de la date de livraison, et non de la date d'achat. \n- **État des articles** : Les articles doivent être dans l'état décrit dans l'annonce de la boutique. \n- Notez que certaines boutiques peuvent avoir des politiques spécifiques qui modifient ce délai ; il est donc conseillé de vérifier les détails spécifiques de la boutique.\n\nSi vous avez d'autres questions ou si vous avez besoin d'aide supplémentaire, n'hésitez pas à demander !",
+      "english": "Here are the details of our return policy:\n\n- **Return window:** Items purchased on Cartwheel can be returned within 30 days of delivery.\n- **Conditions:** The window starts on the delivery date, not the purchase date.\n- **Item condition:** Items must be in the condition described in the store's listing.\n- Note that some stores may have specific policies that change this window; it is therefore advisable to check the store's specific details.\n\nIf you have other questions or need further assistance, please ask!"
+    },
+    "9831d70c6d5df26909a60d27946b5cd9d967ddd283def7f7f6f041eb92c5dca2": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je me demande combien de temps j'ai pour retourner un produit et quand ma commande est censée arriver.",
+      "english": "I'm wondering how long I have to return a product and when my order is supposed to arrive."
+    },
+    "7946ca94a1ee53248607a1b1c4d587ac37e77ffab0039f500732793ee780e445": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Pour vous donner des informations précises sur le retour d'un produit et l'état de votre commande, je vais d'abord vérifier les politiques de retour de Cartwheel, puis je vérifierai l'état de votre commande. \n\nJe vais commencer par chercher la politique de retour. Cela me permettra de vous donner le délai exact pour retourner un produit.",
+      "english": "To give you precise information about returning a product and the status of your order, I'll first check Cartwheel's return policies, then check your order's status.\n\nI'll start by looking up the return policy. This will allow me to give you the exact time limit for returning a product."
+    },
+    "c211d7363f7908700930236600c6e09c1ff193375ed0d3b127ba76a991a05225": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Voici les informations concernant les retours et l'état de votre commande :\n\n1. **Politique de retour** : Vous pouvez demander un retour une fois que votre commande a été livrée. Les demandes de retour doivent être faites selon la politique de retour de Cartwheel après réception du produit. \n\n2. **Délai de retour** : Vous avez généralement 30 jours pour retourner un produit après sa livraison (cela peut varier, donc mieux consulter la politique exacte).\n\n3. **État de votre commande** : Vous avez plusieurs commandes. Voici un exemple d'une de vos commandes récentes :\n   - **Produit** : Heavy-Duty Vase\n   - **Statut** : Livré le 26 juin 2026.\n   \nSi vous souhaitez des détails sur une commande spécifique ou un produit, faites-le moi savoir !",
+      "english": "Here is the information about returns and your order's status:\n\n1. **Return policy:** You can request a return once your order has been delivered. Return requests must be made in accordance with Cartwheel's return policy after receiving the product.\n\n2. **Return window:** You generally have 30 days to return a product after delivery (this can vary, so it's better to consult the exact policy).\n\n3. **Your order's status:** You have several orders. Here is an example of one of your recent orders:\n   - **Product:** Heavy-Duty Vase\n   - **Status:** Delivered on June 26, 2026.\n\nIf you'd like details about a specific order or product, let me know!"
+    },
+    "d41da23121075df97ca54e4cf3acbc21ed0ae0bd8d8a617b783cfba7884dee72": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "J'ai besoin de voir mes commandes récentes pour Meridian Cycles, mais je ne trouve rien dans mon tableau de bord.",
+      "english": "I need to see my recent orders for Meridian Cycles, but I can't find anything in my dashboard."
+    },
+    "703722e7bc07dc8d1cb7cf819cba485c1908a7111f5db744770c4d41cad26ee3": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je vais chercher vos commandes récentes pour Meridian Cycles afin que vous puissiez les examiner. Une seconde, s'il vous plaît.",
+      "english": "I'll look up your recent orders for Meridian Cycles so you can review them. One second, please."
+    },
+    "4956c06e7d5c274c11a60777d61d8c5cb9fa5558370ae8d147a3e17180bc8129": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Voici vos commandes récentes pour Meridian Cycles :\n\n1. **Heavy-Duty Trekking Poles**\n   - **Quantité:** 2\n   - **Total:** 277,00 $\n   - **Statut:** Annulée\n   - **Date de commande:** 29 juin 2026\n\n2. **Compact Trekking Poles**\n   - **Quantité:** 2\n   - **Total:** 166,50 $\n   - **Statut:** En cours\n   - **Date de commande:** 29 juin 2026\n\n3. **Heavy-Duty Dry Bag**\n   - **Quantité:** 1\n   - **Total:** 235,25 $\n   - **Statut:** Expédiée\n   - **Date de commande:** 28 juin 2026\n   - **Date d'expédition:** 1er juillet 2026\n\n4. **Sturdy Trekking Poles**\n   - **Quantité:** 1\n   - **Total:** 42,00 $\n   - **Statut:** Expédiée\n   - **Date de commande:** 27 juin 2026\n   - **Date d'expédition:** 30 juin 2026\n\n5. **Compact Trekking Poles**\n   - **Quantité:** 1\n   - **Total:** 191,50 $\n   - **Statut:** Livrée\n   - **Date de commande:** 26 juin 2026\n   - **Date d'expédition:** 28 juin 2026\n   - **Date de livraison:** 30 juin 2026\n\nIl y a encore d'autres commandes dans votre historique, si vous souhaitez en voir plus ou avez des questions spécifiques sur l'une d'elles, faites-le moi savoir !",
+      "english": "Here are your recent orders for Meridian Cycles:\n\n1. **Heavy-Duty Trekking Poles**\n   - **Quantity:** 2\n   - **Total:** $277.00\n   - **Status:** Cancelled\n   - **Order date:** June 29, 2026\n\n2. **Compact Trekking Poles**\n   - **Quantity:** 2\n   - **Total:** $166.50\n   - **Status:** In progress\n   - **Order date:** June 29, 2026\n\n3. **Heavy-Duty Dry Bag**\n   - **Quantity:** 1\n   - **Total:** $235.25\n   - **Status:** Shipped\n   - **Order date:** June 28, 2026\n   - **Shipping date:** July 1, 2026\n\n4. **Sturdy Trekking Poles**\n   - **Quantity:** 1\n   - **Total:** $42.00\n   - **Status:** Shipped\n   - **Order date:** June 27, 2026\n   - **Shipping date:** June 30, 2026\n\n5. **Compact Trekking Poles**\n   - **Quantity:** 1\n   - **Total:** $191.50\n   - **Status:** Delivered\n   - **Order date:** June 26, 2026\n   - **Shipping date:** June 28, 2026\n   - **Delivery date:** June 30, 2026\n\nThere are still other orders in your history. If you'd like to see more or have specific questions about one of them, please let me know!"
+    },
+    "e3dbb8df26464cad6fd5357684cd19ec6c701d6907cdfa58f923d4942d2da443": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je ne peux pas accéder à mes commandes récentes. Cela fait un moment que j'essaie et ça devient vraiment frustrant.",
+      "english": "I can't access my recent orders. I've been trying for a while, and it's becoming really frustrating."
+    },
+    "47dd66e25138e1ef443502ba08d253fe68e71d39cbfc4d2a57590863946646ae": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je comprends que cela puisse être frustrant. Je vais vérifier vos commandes récentes pour voir si je peux vous aider. Un instant, s'il vous plaît.",
+      "english": "I understand that this can be frustrating. I'll check your recent orders to see if I can help. One moment, please."
+    },
+    "482a4407d294b070eac9574ca06e68a4b289e9ac1c070b2e10e16629bd5f9434": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Voici vos commandes récentes :\n\n1. **Commande ID 2103**\n   - Article: Handmade Cookbook\n   - Montant total: 255.75 USD\n   - Statut: Livrée\n   - Date de commande: 25 juin 2026\n\n2. **Commande ID 6721**\n   - Article: Woven Trowel Set\n   - Montant total: 291.0 USD\n   - Statut: Livrée\n   - Date de commande: 12 juin 2026\n\n3. **Commande ID 5691**\n   - Article: Compact Trekking Poles\n   - Montant total: 166.5 USD\n   - Statut: Livrée\n   - Date de commande: 4 juin 2026\n\n4. **Commande ID 1887**\n   - Article: Classic Shampoo Bar\n   - Montant total: 269.0 USD\n   - Statut: Livrée\n   - Date de commande: 6 mai 2026\n\n5. **Commande ID 6802**\n   - Article: Travel Face Serum\n   - Montant total: 41.0 USD\n   - Statut: Livrée\n   - Date de commande: 1 mai 2026\n\nCela représente un total de 18 commandes. Si vous avez besoin de détails supplémentaires sur une commande spécifique ou si vous avez d'autres questions, n'hésitez pas à me le faire savoir !",
+      "english": "Here are your recent orders:\n\n1. **Order ID 2103**\n   - Item: Handmade Cookbook\n   - Total amount: 255.75 USD\n   - Status: Delivered\n   - Order date: June 25, 2026\n\n2. **Order ID 6721**\n   - Item: Woven Trowel Set\n   - Total amount: 291.0 USD\n   - Status: Delivered\n   - Order date: June 12, 2026\n\n3. **Order ID 5691**\n   - Item: Compact Trekking Poles\n   - Total amount: 166.5 USD\n   - Status: Delivered\n   - Order date: June 4, 2026\n\n4. **Order ID 1887**\n   - Item: Classic Shampoo Bar\n   - Total amount: 269.0 USD\n   - Status: Delivered\n   - Order date: May 6, 2026\n\n5. **Order ID 6802**\n   - Item: Travel Face Serum\n   - Total amount: 41.0 USD\n   - Status: Delivered\n   - Order date: May 1, 2026\n\nThis represents a total of 18 orders. If you need additional details about a particular order or have other questions, please let me know!"
+    },
+    "1f709265d7ef22d4abe7b4f76c065f7afd33b6c1e4d6ad2c98ed91a50805d0af": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je voudrais savoir où en est ma commande pour le set de truelles lourdes que j'ai passé chez Petal & Stem.",
+      "english": "I'd like to know where things stand with my order for the heavy-duty trowel set that I placed with Petal & Stem."
+    },
+    "2ec6243d3fd2a712864e4dbd5b4645b4979fc39640c39e239a2128c7bd5fc221": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je vais chercher votre commande pour le set de truelles lourdes afin de vérifier son statut. Un instant, je vous prie.",
+      "english": "I'll look up your order for the heavy-duty trowel set to check its status. One moment, please."
+    },
+    "7aa056404911718e57f1befc6e336ce051caef4a32a4b848ce3b3f90adc3b1cf": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "J'ai trouvé des informations relatives à votre commande de truelles lourdes. Elle semble avoir été annulée, donc elle n'a pas été expédiée ni livrée. Si vous souhaitez en savoir plus ou procéder à un remboursement, je peux vous aider. Voulez-vous que je fasse quelque chose à ce sujet ?",
+      "english": "I found information relating to your heavy-duty trowel order. It appears to have been cancelled, so it hasn't been shipped or delivered. If you'd like to know more or proceed with a refund, I can help. Would you like me to do something about this?"
+    },
+    "706f663244d65dfa7f96524719a8eb4e097970ee524a850050891a95450f629e": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "J'aimerais connaître le statut de ma commande d'huile d'olive Everyday que j'ai passée chez Golden Hour Coffee.",
+      "english": "I'd like to know the status of my Everyday Olive Oil order that I placed with Golden Hour Coffee."
+    },
+    "fbac8c84ede2ea3a8c50d87f386f3848df3bae93f49eded2206dab2ce6dda0ef": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Je vais chercher le statut de votre commande d'huile d'olive Everyday chez Golden Hour Coffee. Cela me permettra de vous donner des informations précises sur son état actuel. Un instant, s'il vous plaît.",
+      "english": "I'll look up the status of your Everyday Olive Oil order with Golden Hour Coffee. This will allow me to give you precise information about its current status. One moment, please."
+    },
+    "86df5798e8366b233155ed25f494cac89a5d44e3edec5c546f3ea8c05f6d3eb0": {
+      "source_language": "fr",
+      "source_language_name": "French",
+      "source_text": "Votre commande d'huile d'olive Everyday chez Golden Hour Coffee est actuellement \"placée\". Cela signifie qu'elle a bien été enregistrée, mais elle n'a pas encore été expédiée. \n\nSi vous avez besoin d'autres informations ou d'aide supplémentaire, n'hésitez pas à me le faire savoir !",
+      "english": "Your Everyday Olive Oil order with Golden Hour Coffee is currently \"placed.\" This means it has been recorded, but it hasn't shipped yet.\n\nIf you need more information or further assistance, please let me know!"
+    }
+  }
+}

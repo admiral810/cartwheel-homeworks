@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-11-29T11:52:51.225269+00:00",
+  "formal_trace_count": 100,
+  "approved_checklist_count": 100,
+  "binary_judgment_count": 1000,
+  "present_counts": {
+    "failed_cross_language_search_recovery": 1,
+    "incorrect_product_match": 15,
+    "irrelevant_refund_information": 20,
+    "missed_required_escalation": 17,
+    "redundant_information_request": 5,
+    "ungrounded_policy_response": 14,
+    "unnecessary_waiting_language": 41,
+    "unresolved_order_ambiguity": 4,
+    "unsupported_order_record_interpretation": 13,
+    "unsupported_product_identification": 3
+  },
+  "example_label_conflicts": [],
+  "status": "final_labels_imported_and_verified",
+  "final_scores_submitted": true,
+  "limitation": "Fractions describe selected reviewed sample, not population prevalence; confidence audit is assisted, not independent validation.",
+  "verified_langfuse_score_count": 1000,
+  "verified_at": "2026-11-29T12:22:21.883152+00:00",
+  "observations_sha256": "18915f5a20ba17d30878ed407dfbdf8ec5e44772070de169c2ce885d00da5c3a"
+}
