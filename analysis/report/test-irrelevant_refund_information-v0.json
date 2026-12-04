@@ -1,0 +1,29 @@
+{
+  "judge_id": "irrelevant_refund_information-v0",
+  "split": "test",
+  "tpr": 0.871,
+  "tnr": 1.0,
+  "tpr_interval": [
+    0.7115,
+    0.9487
+  ],
+  "tnr_interval": [
+    0.7575,
+    1.0
+  ],
+  "agreement": 0.907,
+  "tp": 27,
+  "fn": 4,
+  "tn": 12,
+  "fp": 0,
+  "n": 43,
+  "disagreements": [
+    "4212c70880b413a190fb3a4c442530c2",
+    "687d7759f88835b57cbb535f082c3401",
+    "94d0cbb2c62efebe2662d51b0861b87e",
+    "d5cbe1147311d72f29c9564b5868bfeb"
+  ],
+  "model": "gpt-4o-mini",
+  "prompt_hash": "3e16c1dc04e2",
+  "frozen_at": "2026-12-04T12:36:39.236933+00:00"
+}

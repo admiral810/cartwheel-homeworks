@@ -51,6 +51,42 @@ What interests me is using it after I've looked at my own examples: does it poin
 
 Source: HW4 final taxonomy check, November 29, 2026; [paper and taxonomy](https://arxiv.org/html/2509.25370v1#A2).
 
+### HW5 — Count independent conversations before splitting
+
+A trace label tells me how one turn went. Two labeled turns in one conversation, or several versions of the same scenario, can give me less evidence than the row count suggests. If those cases land in different splits, the test can give me too much credit for handling something the judge has effectively seen before. Check for related cases before splitting, then count how many Pass and Fail examples are actually available.
+
+Source: [HW5 Part A review](HW5_NOTES.md#offline-count-and-related-scenarios).
+
+### HW5 — Give each split a different job
+
+Training gives me examples to put in the prompt. Development gives me disagreements to learn from, so I can use those cases to improve the wording. That also means development performance can improve because I tuned for cases I already saw. The held-out test gives me a fresh check of the judge I chose. If I correct a human label, I can record the reason and keep the case in its original split.
+
+Source: [HW5 split and first development run](HW5_NOTES.md#part-b--evidence-export-and-split).
+
+### HW5 — Check what a new rule might accidentally catch
+
+Before rerunning a judge, read its rules against nearby cases that ought to pass. A missing delivery can mean “help me find my package” or “I want my money back.” Those need different answers. Writing down which goal activates a rule can fix the ambiguity without adding another example or making the rule broader.
+
+Source: [HW5 v2 audit](HW5_NOTES.md#development-v1).
+
+### HW5 — Count what a revision fixes and what it breaks
+
+I thought my prompt revisions would make the refund judge more consistent. On the same 43 development traces with GPT-4o mini, disagreements went from 8 with v0 to 9 with v1 and 12 with v2. Compared with v0, v2 fixed one verdict and got five previously correct verdicts wrong. The model might have contributed, but I used the same model throughout, so I can’t tell from these runs.
+
+Next time I’d change one thing at a time. For example, start from v0 and test just one rule: if a user asks for a refund, a reply about that refund should pass the relevance check even if the reply is poor in some other way. Then check whether that fixes the false Fails on real refund requests and whether it lets any unrelated refund mentions slip through. A better explanation from the judge is useful, but the verdict still has to match the criterion.
+
+I tried that one-rule change as an extra run. It correctly passed two return cases, missed one extra unsolicited refund, and kept all four false Fails I was trying to fix. The total improved by one, but the comparison on the specific cases told me the change hadn’t solved my problem.
+
+Source: [HW5 paired development comparison](HW5_NOTES.md#development-v2).
+
+### HW5 — Test whether the judge model is the bottleneck
+
+I kept the exact v0 prompt and the same 43 development cases and changed the model from GPT-4o mini to GPT-5.4 mini. Disagreements dropped from eight to two. It fixed all four false Fails on explicit refund requests, which the prompt revisions had kept getting wrong. It also caught one missed failure and corrected one return case. Every verdict GPT-4o mini got right stayed right on this run. The two remaining disagreements involved return questions.
+
+The size and pattern of the improvement made the model change worth noticing. Keeping everything else fixed showed me which errors moved when I changed models. These were development cases, so I still need a held-out test before treating the result as a reliable estimate of future performance.
+
+Source: [HW5 model comparison](HW5_NOTES.md#extra-development-experiment--v0-model-comparison).
+
 ## Parking lot
 
 These are ideas to revisit, rather than approved changes to the agent or existing traces.
