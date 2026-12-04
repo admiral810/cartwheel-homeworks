@@ -1,0 +1,34 @@
+{
+  "judge_id": "irrelevant_refund_information-v2",
+  "split": "dev",
+  "tpr": 0.6774,
+  "tnr": 0.8333,
+  "tpr_interval": [
+    0.5014,
+    0.8143
+  ],
+  "tnr_interval": [
+    0.552,
+    0.953
+  ],
+  "agreement": 0.7209,
+  "tp": 21,
+  "fn": 10,
+  "tn": 10,
+  "fp": 2,
+  "n": 43,
+  "disagreements": [
+    "06977a21f36fa79d699a4b306ad39ade",
+    "07914e670639a2345c081899976985fe",
+    "1d3303a80daf42788bf0067a50ab0ed6",
+    "47704532e38fc9a84c2d4b8ec05c9e99",
+    "49b68346c6ac629683271a3d6c215b6e",
+    "63589881c5f64740c531f13b891365f9",
+    "931f38c030d92d1180465e2a7a2026f2",
+    "ad435e159987613d8ebdda1815789c64",
+    "c39a85bddd6c9c77580b5a48487b8963",
+    "cecee566317d334f79fb78cead81dcc0",
+    "d60a88fd01501ac348a8cbb4ca0113dd",
+    "e7888a776eb04292c848f8ee7787b46c"
+  ]
+}

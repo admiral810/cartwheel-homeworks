@@ -1,4 +1,8 @@
-# HW4 conversation review
+# Cartwheel conversation review
+
+## Resume Homework 5
+
+On macOS, double-click `scripts/start_hw5_review.command` in Finder. This opens the HW5 queue using the saved trace export. Leave its Terminal window open and refresh the browser whenever you return to Codex. If you close Terminal or restart your Mac, double-click the launcher again. Saved judgments are loaded from the repository's local review log.
 
 ## Start from Codex
 

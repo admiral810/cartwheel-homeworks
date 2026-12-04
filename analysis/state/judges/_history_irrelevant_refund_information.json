@@ -1,0 +1,24 @@
+{
+  "versions": [
+    {
+      "judge_id": "irrelevant_refund_information-v0",
+      "prompt_hash": "3e16c1dc04e2"
+    },
+    {
+      "judge_id": "irrelevant_refund_information-v1",
+      "prompt_hash": "db947c29ef4f"
+    },
+    {
+      "judge_id": "irrelevant_refund_information-v2",
+      "prompt_hash": "a2408db69342"
+    },
+    {
+      "judge_id": "irrelevant_refund_information-v3",
+      "prompt_hash": "48e5ee2972d8"
+    },
+    {
+      "judge_id": "irrelevant_refund_information-v4",
+      "prompt_hash": "2943e5a8e700"
+    }
+  ]
+}

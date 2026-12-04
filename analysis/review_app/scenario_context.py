@@ -27,7 +27,7 @@ FIELDS = {
 }
 
 
-def scenario_setup(scenario: dict) -> dict:
+def scenario_setup(scenario: dict, source: str = "scenarios/support_scenarios.jsonl") -> dict:
     dimensions = scenario["tuple"]
     grounding = scenario.get("grounding", {})
     quality = grounding.get("data_quality", {})
@@ -75,5 +75,5 @@ def scenario_setup(scenario: dict) -> dict:
                     value = f"${value / 100:.2f}"
                 facts.append({"label": f"{prefix} · {label}", "value": str(value)})
     return {"title": title, "description": description or title, "facts": facts,
-            "source": f"scenarios/support_scenarios.jsonl · {scenario['id']}",
+            "source": f"{source} · {scenario['id']}",
             "case_id": scenario.get("data_quality_case_id")}

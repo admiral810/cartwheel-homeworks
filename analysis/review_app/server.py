@@ -8,6 +8,7 @@ An explicit --offline-reason is required for an offline demonstration.
 from __future__ import annotations
 
 import argparse
+from ast import literal_eval
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
@@ -65,7 +66,7 @@ def note_outcome(note: dict) -> str:
 
 
 class Review:
-    def __init__(self, source: str = "langfuse", offline_reason: str = ""):
+    def __init__(self, source: str = "langfuse", offline_reason: str = "", *, include_hw5: bool = False):
         self.source, self.offline_reason = source, offline_reason
         self.scenarios = {s["id"]: s for s in (
             json.loads(line) for line in (ROOT / "scenarios/support_scenarios.jsonl").read_text().splitlines()
@@ -83,6 +84,26 @@ class Review:
             if not offline_reason.strip():
                 raise ValueError("An offline reason must be supplied; use live Langfuse normally.")
             records = list(baseline.values())
+        self.supplemental_scenarios = set()
+        if include_hw5:
+            extra = _state.read_json(_state.state_path("hw5_extra_traces.json"), {"traces": []})["traces"]
+            if extra:
+                scenarios = {
+                    scenario["id"]: scenario
+                    for scenario in _state.read_jsonl(ROOT / "scenarios/hw5_refund_relevance.jsonl")
+                }
+                extra_ids = {raw["id"] for raw in extra}
+                extra_scenarios = {raw["cartwheel_scenario_id"] for raw in extra}
+                if (
+                    len(extra_ids) != len(extra) or len(extra_scenarios) != len(extra)
+                    or extra_ids.intersection(baseline) or extra_scenarios.intersection(self.scenarios)
+                    or not extra_scenarios.issubset(scenarios)
+                ):
+                    raise ValueError("Supplemental HW5 trace IDs or scenario IDs are invalid")
+                self.scenarios.update({sid: scenarios[sid] for sid in extra_scenarios})
+                self.supplemental_scenarios = extra_scenarios
+                baseline.update({raw["id"]: raw for raw in extra})
+                records.extend(extra)
         self.loaded_at = now()
         self.traces = {}
         for raw in records:
@@ -101,11 +122,24 @@ class Review:
             trace["system_messages"] = system_messages
             sid = trace["meta"].get("scenario_id")
             if trace["id"] not in baseline or sid not in self.scenarios:
-                raise ValueError("Live trace does not match the pinned final HW3 scope")
+                raise ValueError("Trace does not match the review collection")
+            if sid in self.supplemental_scenarios:
+                for message in trace["trace"]:
+                    content = message.get("content")
+                    if message["role"] != "tool_result" or not isinstance(content, str):
+                        continue
+                    # The SDK capture stores Python's dict representation. Keep
+                    # that text available for evidence and decode it for the UI.
+                    try:
+                        structured = literal_eval(content)
+                    except (ValueError, SyntaxError):
+                        continue
+                    if isinstance(structured, dict):
+                        message["display_content"] = structured
             trace["raw"] = raw
             self.traces[trace["id"]] = trace
         if set(self.traces) != set(baseline):
-            raise ValueError("The final trace set is incomplete or duplicated")
+            raise ValueError("The review collection is incomplete or duplicated")
         self.enrichment = self.lookup_names()
         self.graph = self.make_graph()
 
@@ -196,18 +230,89 @@ class Review:
             out.extend(live.values())
         return out
 
+    def hw5_review(self) -> dict:
+        queue = _state.read_json(_state.state_path("hw5_review_queue.json"), {})
+        if not queue:
+            return {}
+        reviews = _state.read_jsonl(_state.state_path("hw5_review_labels.jsonl"))
+        labels = {row["trace_id"]: row for row in reviews if row["mode"] == queue["mode"]}
+        return {**queue, "trace_ids": [tid for tid in queue["trace_ids"] if tid in self.traces],
+                "labels": labels}
+
+    def hw5_development(self, mode: str | None) -> dict:
+        if not mode:
+            return {}
+        split = _state.read_json(_state.state_path("splits.json"), {}).get(mode, {})
+        history = _state.read_json(_state.state_path("judges", f"_history_{mode}.json"), {})
+        dev_ids = [tid for tid in split.get("dev", []) if tid in self.traces]
+        labels = {
+            row["trace_id"]: row
+            for row in _state.read_jsonl(_state.state_path("hw5_labels", f"{mode}.jsonl"))
+            if not row.get("superseded_by") and row["trace_id"] in dev_ids
+        }
+        versions = []
+        for entry in reversed(history.get("versions", [])):
+            judge_id = entry["judge_id"]
+            report = _state.read_json(ROOT / "analysis/report" / f"dev-{judge_id}.json", {})
+            if not report:
+                continue
+            judge = _state.read_json(_state.state_path("judges", f"{judge_id}.json"))
+            prompt_hash = judge["prompt_hash"]
+            predictions = judge["predictions"][prompt_hash]
+            critiques = judge["critiques"][prompt_hash]
+            cases = {}
+            for tid in dev_ids:
+                if tid in labels and tid in predictions and tid in critiques:
+                    cases[tid] = {"human": labels[tid]["label"], "evidence": labels[tid]["comment"],
+                                  "judge": predictions[tid], "critique": critiques[tid]}
+            prompt_file = report.get("prompt_file", f"{judge_id}.txt")
+            versions.append({
+                "judge_id": judge_id,
+                "version": judge["version"],
+                "prompt_version": prompt_file.removeprefix(f"{mode}-").removesuffix(".txt"),
+                "prompt_fingerprint": hashlib.sha256(judge["prompt_text"].encode()).hexdigest(),
+                "model": judge["model"],
+                "cases": cases,
+            })
+        return {"versions": versions}
+
+    def save_hw5_label(self, data: dict) -> dict:
+        review = self.hw5_review()
+        trace_id = data.get("trace_id")
+        self.check_trace(trace_id)
+        if trace_id not in review.get("trace_ids", []):
+            raise ValueError("Choose a turn from the HW5 review queue")
+        label = data.get("label")
+        if type(label) is not int or label not in (0, 1):
+            raise ValueError("Choose Pass or Fail")
+        comment = data.get("comment", "").strip()
+        if not comment:
+            raise ValueError("Add the trace evidence for your judgment")
+        previous = review["labels"].get(trace_id)
+        row = {"id": str(uuid4()), "trace_id": trace_id, "mode": review["mode"],
+               "label": label, "comment": comment, "author": "human", "ts": now()}
+        if previous:
+            if (label, comment) == (previous["label"], previous["comment"]):
+                return previous
+            row["supersedes"] = previous["id"]
+        _state.append_jsonl(_state.state_path("hw5_review_labels.jsonl"), row)
+        return row
+
     def document(self) -> dict:
         notes = current_notes(self.annotations())
         sessions = self.session_groups()
+        hw5_review = self.hw5_review()
         return {"source": self.source, "offline_reason": self.offline_reason,
                 "loaded_at": self.loaded_at, "scenario_count": len(self.scenarios),
+                "hw5_extra_count": len(self.supplemental_scenarios),
                 "trace_count": len(self.traces), "sessions": sessions,
                 "session_status": self.session_status(),
                 "traces": [{k: v for k, v in t.items() if k not in ("raw", "observations")}
                            for t in self.traces.values()],
                 "scenario_context": {sid: {"group": s["scenario_group"],
                     "reference_date": s.get("grounding", {}).get("as_of"),
-                    "setup": scenario_setup(s),
+                    "setup": scenario_setup(s, "scenarios/hw5_refund_relevance.jsonl")
+                    if sid in self.supplemental_scenarios else scenario_setup(s),
                     "role": s["tuple"]["role"]} for sid, s in self.scenarios.items()},
                 "enrichment": self.enrichment, "annotations": notes,
                 "review_status": self.review_status(),
@@ -215,14 +320,15 @@ class Review:
                 "patterns": self.patterns(),
                 "mode_versions": {m["name"]: mode_version(m) for m in self.patterns()["modes"]},
                 "suggestions": self.suggestions(),
-                "manifest": self.manifest(), "labels": self.labels(),
+                "manifest": self.manifest(), "labels": self.labels(), "hw5_review": hw5_review,
+                "hw5_development": self.hw5_development(hw5_review.get("mode")),
                 "label_import": _state.read_json(_state.state_path("approved_label_import.json"), {}),
                 "sync": _state.read_json(_state.state_path("review_sync.json"), {}),
                 "graph": self.graph}
 
     def check_trace(self, trace_id: str) -> None:
         if trace_id not in self.traces:
-            raise ValueError("Trace is outside the pinned final HW3 set")
+            raise ValueError("Trace is outside the review collection")
 
     def add_note(self, data: dict) -> dict:
         self.check_trace(data.get("trace_id"))
@@ -628,6 +734,7 @@ class Handler(BaseHTTPRequestHandler):
                 routes = {"/api/notes": self.review.add_note,
                           "/api/notes/delete": self.review.delete_note, "/api/modes": self.review.save_mode,
                           "/api/labels": self.review.save_label, "/api/batches": self.review.save_batch,
+                          "/api/hw5/labels": self.review.save_hw5_label,
                           "/api/suggestions/decide": self.review.decide_suggestion}
                 if self.path == "/api/sync":
                     self.send({"ok": True, "result": self.review.sync_labels()})
@@ -669,6 +776,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8021)
     parser.add_argument("--offline-reason", default="")
+    parser.add_argument("--include-hw5", action="store_true", help="Include the supplemental local HW5 traces")
     parser.add_argument("--state-dir", type=Path)
     parser.add_argument("--import-preliminary", action="store_true",
                         help="Import the five student-confirmed Part A notes, once")
@@ -678,7 +786,10 @@ def main():
     load_env()
     print("Loading the pinned final HW3 turn traces; pilot excluded…", flush=True)
     try:
-        Handler.review = Review("offline" if args.offline_reason else "langfuse", args.offline_reason)
+        Handler.review = Review(
+            "offline" if args.offline_reason else "langfuse", args.offline_reason,
+            include_hw5=args.include_hw5,
+        )
     except Exception:
         raise SystemExit("Trace load failed. Check local Langfuse and LANGFUSE_* configuration. No offline fallback was used.")
     if args.import_preliminary:

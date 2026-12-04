@@ -1,0 +1,26 @@
+{
+  "judge_id": "irrelevant_refund_information-v4",
+  "split": "dev",
+  "tpr": 0.9355,
+  "tnr": 1.0,
+  "tpr_interval": [
+    0.7928,
+    0.9821
+  ],
+  "tnr_interval": [
+    0.7575,
+    1.0
+  ],
+  "agreement": 0.9535,
+  "tp": 29,
+  "fn": 2,
+  "tn": 12,
+  "fp": 0,
+  "n": 43,
+  "disagreements": [
+    "9be333a982b9ffd731d4f7a59186e4b3",
+    "c39a85bddd6c9c77580b5a48487b8963"
+  ],
+  "model": "gpt-5.4-mini",
+  "prompt_file": "irrelevant_refund_information-v0.txt"
+}
